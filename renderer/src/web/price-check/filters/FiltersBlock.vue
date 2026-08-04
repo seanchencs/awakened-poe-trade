@@ -11,6 +11,8 @@
         :filter="{ disabled: false }" :text="filters.scryingMapArea" />
       <filter-btn-numeric v-if="filters.areaLevel"
         :filter="filters.areaLevel" :name="t('item.area_level')" />
+      <filter-btn-logical v-if="filters.chartShape"
+        :filter="filters.chartShape" :text="t('item.chart_shape', [chartShapeName])" />
       <filter-btn-numeric v-if="filters.heistWingsRevealed"
         :filter="filters.heistWingsRevealed" :name="t('item.heist_wings_revealed')" />
       <filter-btn-numeric v-if="filters.sentinelCharge"
@@ -100,7 +102,7 @@ import FilterBtnNumeric from './FilterBtnNumeric.vue'
 import FilterBtnLogical from './FilterBtnLogical.vue'
 import UnknownModifier from './UnknownModifier.vue'
 import { ItemFilters, StatFilter } from './interfaces'
-import { ParsedItem, ItemRarity, ItemCategory } from '@/parser'
+import { ParsedItem, ItemRarity, ItemCategory, ChartShape } from '@/parser'
 
 export default defineComponent({
   name: 'FiltersBlock',
@@ -153,6 +155,8 @@ export default defineComponent({
       statsVisibility,
       showHidden,
       showFilterSources,
+      chartShapeName: computed(() =>
+        props.filters.chartShape ? ChartShape[props.filters.chartShape.value] : ''),
       totalSelectedMods: computed(() => {
         return props.stats.filter(stat => !stat.disabled).length
       }),

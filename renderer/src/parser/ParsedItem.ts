@@ -10,6 +10,15 @@ export enum ItemRarity {
   Unique = 'Unique'
 }
 
+// NOTE: should match option values on trade
+export enum ChartShape {
+  End = 1,
+  Corner = 2,
+  Straight = 3,
+  Junction = 4,
+  Crossing = 5
+}
+
 export enum ItemInfluence {
   Crusader = 'Crusader',
   Elder = 'Elder',
@@ -44,6 +53,15 @@ export interface ParsedItem {
     moreCurrency?: number
     moreDivCards?: number
   }
+  chart?: {
+    itemQuantity?: number
+    itemRarity?: number
+    packSize?: number
+    goldFound?: number
+    sulphur?: number
+    shape?: ChartShape
+  }
+  chartArea?: BaseType
   gemLevel?: number
   imbuedGem?: boolean
   areaLevel?: number

@@ -10,7 +10,7 @@ import {
 import { ModifierType, sumStatsByModType } from './modifiers'
 import { linesToStatStrings, tryParseTranslation, getRollOrMinmaxAvg } from './stat-translations'
 import { ItemCategory, ACCESSORY } from './meta'
-import { IncursionRoom, ParsedItem, ItemInfluence, ItemRarity } from './ParsedItem'
+import { IncursionRoom, ParsedItem, ItemInfluence, ItemRarity, ChartShape } from './ParsedItem'
 import { magicBasetype } from './magic-name'
 import { isModInfoLine, groupLinesByMod, parseModInfoLine, parseModType, ModifierInfo, ParsedModifier, ENCHANT_LINE, SCOURGE_LINE, IMPLICIT_LINE } from './advanced-mod-desc'
 import { calcPropPercentile, QUALITY_STATS } from './calc-q20'
@@ -55,6 +55,8 @@ const parsers: Array<ParserFn | { virtual: VirtualParserFn }> = [
   parseFoil,
   parseInfluence,
   parseMap,
+  parseChart,
+  parseChartShape,
   parseSockets,
   parseHeistContract,
   parseHeistBlueprint,
@@ -278,6 +280,67 @@ function parseMap (section: string[], item: ParsedItem) {
   }
 
   return isParsed
+}
+
+// Charts describe the Voyage area they open. The section leads with the area
+// name, followed by the same property lines a Map uses plus two chart-only ones:
+//
+//   Seafloor Ridges
+//   Area Level: 83
+//   Item Quantity: +55% (augmented)
+//   Gold Found: +50% (augmented)
+//   Dead Man's Sulphur: +30% (augmented)
+function parseChart (section: string[], item: ParsedItem) {
+  if (item.category !== ItemCategory.Chart) return 'PARSER_SKIPPED'
+  if (!section.some(line => line.startsWith(_$.AREA_LEVEL))) return 'SECTION_SKIPPED'
+
+  item.chart = {}
+  parseAreaLevelNested(section, item)
+
+  for (const line of section) {
+    if (line.startsWith(_$.MAP_ITEM_QUANTITY)) {
+      item.chart.itemQuantity = parseInt(line.slice(_$.MAP_ITEM_QUANTITY.length), 10)
+    } else if (line.startsWith(_$.MAP_ITEM_RARITY)) {
+      item.chart.itemRarity = parseInt(line.slice(_$.MAP_ITEM_RARITY.length), 10)
+    } else if (line.startsWith(_$.MAP_MONSTER_PACK_SIZE)) {
+      item.chart.packSize = parseInt(line.slice(_$.MAP_MONSTER_PACK_SIZE.length), 10)
+    } else if (line.startsWith(_$.CHART_GOLD_FOUND)) {
+      item.chart.goldFound = parseInt(line.slice(_$.CHART_GOLD_FOUND.length), 10)
+    } else if (line.startsWith(_$.CHART_SULPHUR)) {
+      item.chart.sulphur = parseInt(line.slice(_$.CHART_SULPHUR.length), 10)
+    }
+  }
+
+  // Unknown areas are tolerated: the search just falls back to the base type.
+  const areaInfo = ITEM_BY_TRANSLATED('AREA', section[0])
+  if (areaInfo?.length) {
+    item.chartArea = areaInfo[0]
+  }
+
+  return 'SECTION_PARSED'
+}
+
+function parseChartShape (section: string[], item: ParsedItem) {
+  if (item.category !== ItemCategory.Chart) return 'PARSER_SKIPPED'
+  if (section.length !== 1 || !section[0].startsWith(_$.CHART_SHAPE)) return 'SECTION_SKIPPED'
+
+  item.chart ??= {}
+
+  const shapeText = section[0].slice(_$.CHART_SHAPE.length)
+  switch (shapeText) {
+    case _$.CHART_SHAPE_END:
+      item.chart.shape = ChartShape.End; break
+    case _$.CHART_SHAPE_CORNER:
+      item.chart.shape = ChartShape.Corner; break
+    case _$.CHART_SHAPE_STRAIGHT:
+      item.chart.shape = ChartShape.Straight; break
+    case _$.CHART_SHAPE_JUNCTION:
+      item.chart.shape = ChartShape.Junction; break
+    case _$.CHART_SHAPE_CROSSING:
+      item.chart.shape = ChartShape.Crossing; break
+  }
+
+  return 'SECTION_PARSED'
 }
 
 function parseBlightedMap (item: ParsedItem) {

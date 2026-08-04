@@ -92,6 +92,59 @@ export function mapProps (ctx: FiltersCreationContext): void {
   }
 }
 
+// Unlike a Map, a Chart's quantity/rarity/pack size do not come from its visible
+// affixes, so they are the properties a buyer actually shops on.
+export function chartProps (ctx: FiltersCreationContext): void {
+  const { item } = ctx
+  if (!item.chart) return
+
+  if (item.chart.itemQuantity) {
+    ctx.filters.push(propToFilter({
+      ref: 'Item Quantity: +#%',
+      tradeId: 'item.map_item_quantity',
+      roll: { min: 0, max: Number.MAX_SAFE_INTEGER, value: item.chart.itemQuantity },
+      sources: [],
+      disabled: false
+    }, ctx))
+  }
+  if (item.chart.itemRarity) {
+    ctx.filters.push(propToFilter({
+      ref: 'Item Rarity: +#%',
+      tradeId: 'item.map_item_rarity',
+      roll: { min: 0, max: Number.MAX_SAFE_INTEGER, value: item.chart.itemRarity },
+      sources: [],
+      disabled: false
+    }, ctx))
+  }
+  if (item.chart.packSize) {
+    ctx.filters.push(propToFilter({
+      ref: 'Monster Pack Size: +#%',
+      tradeId: 'item.map_pack_size',
+      roll: { min: 0, max: Number.MAX_SAFE_INTEGER, value: item.chart.packSize },
+      sources: [],
+      disabled: false
+    }, ctx))
+  }
+  if (item.chart.goldFound) {
+    ctx.filters.push(propToFilter({
+      ref: 'Gold Found: +#%',
+      tradeId: 'item.chart_gold',
+      roll: { min: 0, max: Number.MAX_SAFE_INTEGER, value: item.chart.goldFound },
+      sources: [],
+      disabled: false
+    }, ctx))
+  }
+  if (item.chart.sulphur) {
+    ctx.filters.push(propToFilter({
+      ref: "Dead Man's Sulphur: +#%",
+      tradeId: 'item.chart_sulphur',
+      roll: { min: 0, max: Number.MAX_SAFE_INTEGER, value: item.chart.sulphur },
+      sources: [],
+      disabled: false
+    }, ctx))
+  }
+}
+
 export function valdoBadMods (ctx: FiltersCreationContext): void {
   if (!ctx.item.mapCompletionReward) return
 

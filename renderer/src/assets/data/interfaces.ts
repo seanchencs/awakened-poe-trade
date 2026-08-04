@@ -127,6 +127,14 @@ export interface TranslationDict {
   MAP_MORE_CURRENCY: string
   MAP_MORE_DIVINATION_CARDS: string
   MAP_COMPLETION_REWARD: RegExp
+  CHART_GOLD_FOUND: string
+  CHART_SULPHUR: string
+  CHART_SHAPE: string
+  CHART_SHAPE_END: string
+  CHART_SHAPE_CORNER: string
+  CHART_SHAPE_STRAIGHT: string
+  CHART_SHAPE_JUNCTION: string
+  CHART_SHAPE_CROSSING: string
   RARITY: string
   ITEM_CLASS: string
   ITEM_LEVEL: string

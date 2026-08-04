@@ -4889,3 +4889,22 @@
 {"name":"Zeel's Amplifier","refName":"Zeel's Amplifier","namespace":"UNIQUE","unique":{"base":"Polished Spiked Shield","disenchantValue":4.13},"icon":"https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9TaGllbGRzL1plYWxzQW1wbGlmaWVyIiwidyI6MiwiaCI6Miwic2NhbGUiOjF9XQ/d1e9af3da7/ZealsAmplifier.png"}
 {"name":"Zerphi's Heart","refName":"Zerphi's Heart","namespace":"UNIQUE","unique":{"base":"Paua Amulet","disenchantValue":26.52},"icon":"https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9aZXJwaGlzSGVhcnQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MX1d/3e35140dfe/ZerphisHeart.png"}
 {"name":"Zerphi's Last Breath","refName":"Zerphi's Last Breath","namespace":"UNIQUE","unique":{"base":"Grand Mana Flask","disenchantValue":106.41},"icon":"https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvWmVycGhpc0xhc3RCcmVhdGgiLCJ3IjoxLCJoIjoyLCJzY2FsZSI6MSwibGV2ZWwiOjF9XQ/bf8cb7b943/ZerphisLastBreath.png"}
+{"name":"Sandy Seabed Chart","refName":"Sandy Seabed Chart","namespace":"ITEM","tradeDisc":"chart_sandy_seabed","craftable":{"category":"Chart"},"icon":"https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGVlcHdhdGVyL0RlZXB3YXRlclRvcm5NYXAxIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsImRjZCI6OX1d/9041ae1c07/DeepwaterTornMap1.png"}
+{"name":"Coral Forest Chart","refName":"Coral Forest Chart","namespace":"ITEM","tradeDisc":"chart_coral_forest","craftable":{"category":"Chart"},"icon":"https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGVlcHdhdGVyL0RlZXB3YXRlclRvcm5NYXAyIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsImRjZCI6NH1d/8eae68c512/DeepwaterTornMap2.png"}
+{"name":"Coral Reef Chart","refName":"Coral Reef Chart","namespace":"ITEM","tradeDisc":"chart_coral_reef","craftable":{"category":"Chart"},"icon":"https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGVlcHdhdGVyL0RlZXB3YXRlclRvcm5NYXAzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsImRjZCI6NX1d/d265a31f8a/DeepwaterTornMap3.png"}
+{"name":"Abyssal Plain","refName":"Abyssal Plain","namespace":"AREA","tradeDisc":"AbyssalPlain","icon":""}
+{"name":"Anchorfield","refName":"Anchorfield","namespace":"AREA","tradeDisc":"Anchorfield","icon":""}
+{"name":"Hazardous Depths","refName":"Hazardous Depths","namespace":"AREA","tradeDisc":"HazardousDepths","icon":""}
+{"name":"Infested Bathyspheres","refName":"Infested Bathyspheres","namespace":"AREA","tradeDisc":"InfestedBathyspheres","icon":""}
+{"name":"Kishara's Rest","refName":"Kishara's Rest","namespace":"AREA","tradeDisc":"KisharasRest","icon":""}
+{"name":"Unremarkable Seabed","refName":"Unremarkable Seabed","namespace":"AREA","tradeDisc":"UnremarkableSeabed","icon":""}
+{"name":"Brine King's Domain","refName":"Brine King's Domain","namespace":"AREA","tradeDisc":"BrineKingsDomain","icon":""}
+{"name":"Clam-infested Shelf","refName":"Clam-infested Shelf","namespace":"AREA","tradeDisc":"ClamInfestedShelf","icon":""}
+{"name":"Diving Shoals","refName":"Diving Shoals","namespace":"AREA","tradeDisc":"DivingShoals","icon":""}
+{"name":"Seafloor Ridges","refName":"Seafloor Ridges","namespace":"AREA","tradeDisc":"SeafloorRidges","icon":""}
+{"name":"Sunken Totems","refName":"Sunken Totems","namespace":"AREA","tradeDisc":"SunkenTotems","icon":""}
+{"name":"Eldritch Depths","refName":"Eldritch Depths","namespace":"AREA","tradeDisc":"EldritchDepths","icon":""}
+{"name":"Lost Ruins","refName":"Lost Ruins","namespace":"AREA","tradeDisc":"LostRuins","icon":""}
+{"name":"Pelagic Abyss","refName":"Pelagic Abyss","namespace":"AREA","tradeDisc":"PelagicAbyss","icon":""}
+{"name":"Sea Pillars","refName":"Sea Pillars","namespace":"AREA","tradeDisc":"SeaPillars","icon":""}
+{"name":"Undersea Groves","refName":"Undersea Groves","namespace":"AREA","tradeDisc":"UnderseaGroves","icon":""}
