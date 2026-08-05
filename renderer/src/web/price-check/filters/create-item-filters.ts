@@ -164,6 +164,39 @@ export function createFilters (
         disabled: false
       }
     }
+  } else if (item.category === ItemCategory.Chart) {
+    if (item.chartArea) {
+      // trade lists each Voyage area as an option under the chart's discriminator
+      filters.searchExact = {
+        baseType: item.info.name,
+        baseTypeTrade: item.chartArea.tradeDisc!
+      }
+      filters.discriminator = {
+        trade: item.info.tradeDisc!,
+        value: item.chartArea.name
+      }
+    } else {
+      filters.searchExact = {
+        baseType: item.info.name,
+        baseTypeTrade: t(opts, item.info)
+      }
+    }
+
+    if (item.areaLevel) {
+      filters.areaLevel = {
+        value: item.areaLevel,
+        disabled: false
+      }
+    }
+
+    if (item.chart?.shape) {
+      // shown as an opt-in chip: shape rarely drives price, and pinning it
+      // cuts the comparable listings down a lot
+      filters.chartShape = {
+        value: item.chart.shape,
+        disabled: true
+      }
+    }
   } else if (item.info.refName === 'Expedition Logbook') {
     filters.searchExact = {
       baseType: item.info.name,
@@ -335,6 +368,7 @@ export function createFilters (
     if (
       item.rarity !== ItemRarity.Unique &&
       item.category !== ItemCategory.Map &&
+      item.category !== ItemCategory.Chart && /* covered by the Area Level filter */
       item.category !== ItemCategory.Jewel && /* https://pathofexile.gamepedia.com/Jewel#Affixes */
       item.category !== ItemCategory.HeistBlueprint &&
       item.category !== ItemCategory.HeistContract &&

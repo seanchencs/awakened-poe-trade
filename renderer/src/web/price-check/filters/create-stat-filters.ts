@@ -6,11 +6,13 @@ import { filterPseudo } from './pseudo'
 import { applyRules as applyAtzoatlRules } from './pseudo/atzoatl-rules'
 import { applyRules as applyMirroredTabletRules } from './pseudo/reflection-rules'
 import { filterItemProp, filterBasePercentile, filterMemoryStrands } from './pseudo/item-property'
-import { mapProps, valdoBadMods } from './pseudo/maps'
+import { mapProps, chartProps, valdoBadMods } from './pseudo/maps'
 import { applyFlaskHybridMod } from './pseudo/flasks'
 import { applyHeistRules } from './pseudo/heist'
 import { decodeOils, applyAnointmentRules } from './pseudo/anointments'
-import { StatBetter, CLIENT_STRINGS } from '@/assets/data'
+import { StatBetter, CLIENT_STRINGS, stat } from '@/assets/data'
+
+const CHART_VOYAGE_IMPLICIT = stat('Voyage Modifier will be revealed once Charted')
 
 export interface FiltersCreationContext {
   readonly item: ParsedItem
@@ -63,7 +65,7 @@ export function createExactStatFilters (
 
   const ctx: FiltersCreationContext = {
     item,
-    searchInRange: (item.category !== ItemCategory.Map)
+    searchInRange: (item.category !== ItemCategory.Map && item.category !== ItemCategory.Chart)
       ? Math.min(2, opts.searchStatRange)
       : opts.searchStatRange,
     filters: [],
@@ -73,6 +75,7 @@ export function createExactStatFilters (
   filterBasePercentile(ctx)
   filterMemoryStrands(ctx)
   mapProps(ctx)
+  chartProps(ctx)
   valdoBadMods(ctx)
 
   ctx.filters.push(
@@ -91,6 +94,16 @@ export function createExactStatFilters (
     for (const filter of ctx.filters) {
       if (filter.tag !== FilterTag.Property && filter.tag !== FilterTag.Pseudo) {
         filter.disabled = false
+      }
+    }
+    return ctx.filters
+  }
+  if (item.category === ItemCategory.Chart) {
+    for (const filter of ctx.filters) {
+      // every un-Charted chart carries this implicit, so it filters nothing out
+      if (filter.statRef === CHART_VOYAGE_IMPLICIT) {
+        filter.disabled = true
+        filter.hidden = 'filters.hide_const_roll'
       }
     }
     return ctx.filters

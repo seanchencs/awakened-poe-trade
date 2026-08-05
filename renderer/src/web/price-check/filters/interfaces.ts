@@ -1,4 +1,4 @@
-import type { ItemInfluence, ItemCategory } from '@/parser'
+import type { ItemInfluence, ItemCategory, ChartShape } from '@/parser'
 import type { StatCalculated } from '@/parser/modifiers'
 import type { ParsedItem } from '@/parser/ParsedItem'
 
@@ -71,6 +71,10 @@ export interface ItemFilters {
     nameTrade: string
   }
   scryingMapArea?: string
+  chartShape?: {
+    value: ChartShape
+    disabled: boolean
+  }
   itemLevel?: FilterNumeric
   stackSize?: FilterNumeric
   unidentified?: {
@@ -144,6 +148,8 @@ const _INTERNAL_TRADE_IDS = [
   'item.map_item_quantity',
   'item.map_item_rarity',
   'item.map_pack_size',
+  'item.chart_gold',
+  'item.chart_sulphur',
   'item.heist_job_lockpicking',
   'item.heist_job_bruteforce',
   'item.heist_job_perception',

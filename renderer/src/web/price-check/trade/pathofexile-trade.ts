@@ -50,7 +50,8 @@ export const CATEGORY_TO_TRADE_ID = new Map([
   [ItemCategory.Tincture, 'tincture'],
   [ItemCategory.Charm, 'azmeri.charm'],
   [ItemCategory.Idol, 'idol'],
-  [ItemCategory.Graft, 'graft']
+  [ItemCategory.Graft, 'graft'],
+  [ItemCategory.Chart, 'chart']
 ])
 
 const TOTAL_MODS_TEXT = {
@@ -163,6 +164,9 @@ interface TradeRequest {
           map_iiq?: FilterRange
           map_iir?: FilterRange
           map_packsize?: FilterRange
+          map_gold?: FilterRange
+          chart_sulphur?: FilterRange
+          chart_shape?: { option?: number }
           map_blighted?: FilterBoolean
           map_uberblighted?: FilterBoolean
           area_level?: FilterRange
@@ -380,6 +384,10 @@ export function createTradeRequest (filters: ItemFilters, stats: StatFilter[]) {
     }
   }
 
+  if (filters.chartShape && !filters.chartShape.disabled) {
+    propSet(query.filters, 'map_filters.filters.chart_shape.option', filters.chartShape.value)
+  }
+
   if (filters.mapCompletionReward) {
     propSet(query.filters, 'map_filters.filters.map_completion_reward.option', filters.mapCompletionReward.nameTrade)
   }
@@ -497,6 +505,14 @@ export function createTradeRequest (filters: ItemFilters, stats: StatFilter[]) {
       case 'item.map_pack_size':
         propSet(query.filters, 'map_filters.filters.map_packsize.min', typeof input.min === 'number' ? input.min : undefined)
         propSet(query.filters, 'map_filters.filters.map_packsize.max', typeof input.max === 'number' ? input.max : undefined)
+        break
+      case 'item.chart_gold':
+        propSet(query.filters, 'map_filters.filters.map_gold.min', typeof input.min === 'number' ? input.min : undefined)
+        propSet(query.filters, 'map_filters.filters.map_gold.max', typeof input.max === 'number' ? input.max : undefined)
+        break
+      case 'item.chart_sulphur':
+        propSet(query.filters, 'map_filters.filters.chart_sulphur.min', typeof input.min === 'number' ? input.min : undefined)
+        propSet(query.filters, 'map_filters.filters.chart_sulphur.max', typeof input.max === 'number' ? input.max : undefined)
         break
       case 'item.heist_job_agility':
         propSet(query.filters, 'heist_filters.filters.heist_agility.min', typeof input.min === 'number' ? input.min : 1)
